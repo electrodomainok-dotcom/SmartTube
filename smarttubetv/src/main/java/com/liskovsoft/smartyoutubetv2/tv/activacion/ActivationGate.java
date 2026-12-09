@@ -316,7 +316,7 @@ public class ActivationActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         TextView titulo = new TextView(this);
-        titulo.setText("VYBRA TV");
+        titulo.setText("VYBRA TUBE");
         titulo.setTextColor(Color.WHITE);
         titulo.setTextSize(42);
         titulo.setGravity(Gravity.CENTER);
