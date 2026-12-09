@@ -85,13 +85,7 @@
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
+            
             <!-- Process intents from other apps -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -136,13 +130,8 @@
                         android:exported="true"
                         android:enabled="false"
                         android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
-            <intent-filter>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
+            
+        </activity-alias><activity android:name="com.liskovsoft.smartyoutubetv2.tv.activacion.ActivationActivity" android:exported="true" android:label="@string/app_name"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter></activity>
 
         <!-- noHistory is essential for dialogs. Because otherwise you'll see previous dialog content when opening. -->
         <!-- screenOrientation="behind" is important too. This fix crashes on Android 8 (api 26) and above, except few devices. -->
