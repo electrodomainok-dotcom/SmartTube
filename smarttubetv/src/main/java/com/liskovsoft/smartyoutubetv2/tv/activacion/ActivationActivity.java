@@ -68,6 +68,19 @@ class VybraGate {
         return id != null ? id : "sin-id";
     }
 
+    /** Nombre legible del equipo para el panel: marca, modelo y Android. */
+    static String deviceNombre() {
+        String marca = android.os.Build.MANUFACTURER != null ? android.os.Build.MANUFACTURER.trim() : "";
+        String modelo = android.os.Build.MODEL != null ? android.os.Build.MODEL.trim() : "";
+        String base;
+        if (modelo.isEmpty()) base = marca;
+        else if (marca.isEmpty() || modelo.toLowerCase().startsWith(marca.toLowerCase())) base = modelo;
+        else base = marca + " " + modelo;
+        if (!base.isEmpty()) base = Character.toUpperCase(base.charAt(0)) + base.substring(1);
+        String android = android.os.Build.VERSION.RELEASE != null ? android.os.Build.VERSION.RELEASE.trim() : "";
+        return android.isEmpty() ? base : base + " \u00b7 Android " + android;
+    }
+
     /** Devuelve: ok | no_existe | vencido | desactivado | otro_dispositivo | sin_conexion */
     static String validarCodigo(Context context, String codigo) {
         try {
@@ -83,7 +96,8 @@ class VybraGate {
             JSONObject body = new JSONObject()
                     .put("p_codigo", codigo)
                     .put("p_device", deviceId(context))
-                    .put("p_app", APP_ID);
+                    .put("p_app", APP_ID)
+                    .put("p_nombre", deviceNombre());
             try (OutputStream os = conn.getOutputStream()) {
                 os.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
