@@ -77,8 +77,8 @@ class VybraGate {
         else if (marca.isEmpty() || modelo.toLowerCase().startsWith(marca.toLowerCase())) base = modelo;
         else base = marca + " " + modelo;
         if (!base.isEmpty()) base = Character.toUpperCase(base.charAt(0)) + base.substring(1);
-        String android = android.os.Build.VERSION.RELEASE != null ? android.os.Build.VERSION.RELEASE.trim() : "";
-        return android.isEmpty() ? base : base + " \u00b7 Android " + android;
+        String versionAndroid = android.os.Build.VERSION.RELEASE != null ? android.os.Build.VERSION.RELEASE.trim() : "";
+        return versionAndroid.isEmpty() ? base : base + " \u00b7 Android " + versionAndroid;
     }
 
     /** Devuelve: ok | no_existe | vencido | desactivado | otro_dispositivo | sin_conexion */
